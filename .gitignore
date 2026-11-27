@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Extension packaging and keys
+*.crx
+*.pem
+*.zip
+dist/
+build/

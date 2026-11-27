@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Blocked - WebBlock</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="blocked-page">
+    <main class="blocked-card">
+      <img src="icons/icon128.png" alt="WebBlock icon" />
+      <h1>Stay Focused</h1>
+      <div class="blocked-site-pill" id="blocked-site">Blocked website</div>
+      <div class="blocked-meta" id="blocked-meta"></div>
+      <p id="blocked-message">
+        You chose to block this website to protect your focus and productivity.
+        Close this tab or return to what matters most.
+      </p>
+      <div class="blocked-actions">
+        <button type="button" class="btn-primary" id="go-back-btn">Go Back</button>
+        <button type="button" class="btn-secondary" id="manage-btn">
+          Manage Blocklist
+        </button>
+      </div>
+    </main>
+    <script type="module" src="blocked.js"></script>
+  </body>
+</html>

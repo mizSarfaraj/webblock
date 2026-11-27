@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebBlock Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options-page">
+    <main class="container">
+      <section class="card">
+        <div class="header" style="margin-bottom: 0">
+          <div class="brand">
+            <img src="icons/icon48.png" alt="WebBlock icon" />
+            <div>
+              <h1>WebBlock Settings</h1>
+              <p class="subtitle">
+                Manage permanent blocks, timed focus sessions, and website playlists.
+              </p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <button type="button" class="btn-icon" id="theme-toggle-btn"></button>
+            <label class="toggle">
+              <input type="checkbox" id="enabled-toggle" />
+              <span class="toggle-track"></span>
+              <span id="toggle-text">Active</span>
+            </label>
+          </div>
+        </div>
+        <p class="subtitle" style="margin: 0 0 10px">
+          Tip: Add <code>www.youtube.com</code> to block only main YouTube (keeps
+          <code>music.youtube.com</code> unblocked), or <code>*.youtube.com</code>
+          to block all subdomains.
+        </p>
+        <p class="status-message" id="status-message" hidden></p>
+      </section>
+
+      <div class="grid-2">
+        <!-- Timed Blocklist Card -->
+        <section class="card">
+          <div class="header" style="margin-bottom: 10px">
+            <div>
+              <h2 style="margin: 0; font-size: 16px">Timed Blocklist</h2>
+              <p class="subtitle">Auto-unblocks when the timer ends.</p>
+            </div>
+            <button type="button" class="btn-danger-outline btn-sm" id="clear-timed-btn">
+              Clear Timed
+            </button>
+          </div>
+
+          <form class="stack-form" id="timed-add-form" style="margin-bottom: 12px">
+            <div class="add-form">
+              <input
+                type="text"
+                id="timed-domain-input"
+                placeholder="e.g. x.com, youtube.com"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-amber">Start</button>
+            </div>
+            <div class="timer-bar" style="margin-top: 0">
+              <div class="timer-input-group">
+                <input
+                  type="number"
+                  id="timed-duration-input"
+                  min="1"
+                  max="10080"
+                  value="80"
+                />
+                <span>min</span>
+              </div>
+              <div class="chips" id="timed-duration-presets"></div>
+            </div>
+          </form>
+
+          <ul class="site-list" id="timed-list"></ul>
+        </section>
+
+        <!-- Permanent Blocklist Card -->
+        <section class="card">
+          <div class="header" style="margin-bottom: 10px">
+            <div>
+              <h2 style="margin: 0; font-size: 16px">Permanent Blocklist</h2>
+              <p class="subtitle">Always blocked until you remove them.</p>
+            </div>
+            <button type="button" class="btn-danger-outline btn-sm" id="clear-perm-btn">
+              Clear Perm
+            </button>
+          </div>
+
+          <form class="add-form" id="perm-add-form" style="margin-bottom: 12px">
+            <input
+              type="text"
+              id="perm-domain-input"
+              placeholder="e.g. facebook.com, reddit.com"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Block</button>
+          </form>
+
+          <ul class="site-list" id="permanent-list"></ul>
+        </section>
+      </div>
+
+      <!-- Playlists Card -->
+      <section class="card">
+        <div class="header" style="margin-bottom: 10px">
+          <div>
+            <h2 style="margin: 0; font-size: 16px">Website Playlists</h2>
+            <p class="subtitle">
+              Group websites into playlists, then select one or more to block permanently or on a timer.
+            </p>
+          </div>
+        </div>
+
+        <div class="timer-bar" style="margin: 0 0 12px">
+          <div class="inline-row">
+            <div class="timer-input-group">
+              <span>Focus timer:</span>
+              <input
+                type="number"
+                id="playlist-duration-input"
+                min="1"
+                max="10080"
+                value="80"
+              />
+              <span>min</span>
+            </div>
+            <div class="chips" id="playlist-duration-presets"></div>
+          </div>
+          <div class="inline-row">
+            <button type="button" class="btn-amber btn-sm" id="apply-playlists-timed-btn">
+              Block Selected for 80m
+            </button>
+            <button type="button" class="btn-primary btn-sm" id="apply-playlists-perm-btn">
+              Add Selected to Permanent
+            </button>
+          </div>
+        </div>
+
+        <div class="playlist-cards" id="playlist-cards"></div>
+
+        <div class="section-header">
+          <span class="section-label">Create New Playlist</span>
+        </div>
+        <form class="stack-form" id="create-playlist-form">
+          <div class="add-form">
+            <input
+              type="text"
+              id="new-playlist-name"
+              placeholder="Playlist name (e.g. Gaming, Shopping)"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Create Playlist</button>
+          </div>
+          <input
+            type="text"
+            id="new-playlist-sites"
+            placeholder="Websites (comma or space separated, e.g. twitch.tv, steamcommunity.com)"
+            autocomplete="off"
+          />
+        </form>
+      </section>
+
+      <!-- Bulk Import / Export -->
+      <section class="card">
+        <h2 style="margin: 0 0 6px; font-size: 16px">Bulk Import &amp; Export</h2>
+        <p class="subtitle" style="margin-bottom: 10px">
+          Paste multiple domains separated by new lines, spaces, or commas.
+        </p>
+        <textarea
+          id="bulk-input"
+          rows="3"
+          placeholder="x.com&#10;facebook.com&#10;instagram.com"
+        ></textarea>
+        <div class="actions-row">
+          <button type="button" class="btn-primary" id="bulk-perm-btn">
+            Import to Permanent
+          </button>
+          <button type="button" class="btn-amber" id="bulk-timed-btn">
+            Import to Timed (80m)
+          </button>
+          <button type="button" class="btn-secondary" id="export-btn">
+            Copy Active Blocklist
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

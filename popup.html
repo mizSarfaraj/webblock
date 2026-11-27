@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebBlock</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup-page">
+    <div class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="WebBlock icon" />
+        <div>
+          <h1>WebBlock</h1>
+          <p class="subtitle" id="status-subtitle">Blocking active</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn-icon" id="theme-toggle-btn"></button>
+        <label class="toggle" title="Enable or pause website blocking">
+          <input type="checkbox" id="enabled-toggle" />
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="blocklist">
+        Blocklist
+      </button>
+      <button type="button" class="tab-btn" data-tab="playlists">
+        Playlists
+      </button>
+    </div>
+
+    <p class="status-message" id="status-message" hidden></p>
+
+    <!-- Blocklist Tab -->
+    <section id="tab-blocklist">
+      <div class="current-site-bar" id="current-site-bar" hidden>
+        <span class="current-site-name" id="current-site-label"></span>
+        <div class="inline-row">
+          <button type="button" class="btn-secondary btn-sm" id="block-current-perm-btn">
+            Permanent
+          </button>
+          <button type="button" class="btn-amber btn-sm" id="block-current-timed-btn">
+            Timed
+          </button>
+        </div>
+      </div>
+
+      <form class="stack-form" id="add-form">
+        <div class="add-form">
+          <input
+            type="text"
+            id="domain-input"
+            placeholder="e.g. www.youtube.com or *.youtube.com"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Block</button>
+        </div>
+        <p class="subtitle">
+          Tip: <code>www.youtube.com</code> blocks main YouTube only;
+          <code>*.youtube.com</code> blocks all subdomains (including Music).
+        </p>
+
+        <div class="timer-bar">
+          <select id="block-mode-select" aria-label="Block mode">
+            <option value="timed">Timed Focus</option>
+            <option value="permanent">Permanent</option>
+          </select>
+
+          <div class="timer-input-group" id="site-duration-group">
+            <input
+              type="number"
+              id="site-duration-input"
+              min="1"
+              max="10080"
+              value="80"
+              aria-label="Duration in minutes"
+            />
+            <span>min</span>
+            <div class="chips" id="site-duration-presets"></div>
+          </div>
+        </div>
+      </form>
+
+      <div class="section-header">
+        <span class="section-label">Timed Blocklist</span>
+        <span class="badge" id="timed-count-badge">0</span>
+      </div>
+      <ul class="site-list" id="timed-list"></ul>
+
+      <div class="section-header">
+        <span class="section-label">Permanent Blocklist</span>
+        <span class="badge" id="permanent-count-badge">0</span>
+      </div>
+      <ul class="site-list" id="permanent-list"></ul>
+    </section>
+
+    <!-- Playlists Tab -->
+    <section id="tab-playlists" hidden>
+      <p class="subtitle" style="margin-bottom: 8px">
+        Select one or more playlists to add to your Permanent or Timed blocklist:
+      </p>
+
+      <ul class="playlist-select-list" id="playlist-select-list"></ul>
+
+      <div class="timer-bar">
+        <div class="timer-input-group">
+          <span>Timer:</span>
+          <input
+            type="number"
+            id="playlist-duration-input"
+            min="1"
+            max="10080"
+            value="80"
+            aria-label="Playlist timer in minutes"
+          />
+          <span>min</span>
+        </div>
+        <div class="chips" id="playlist-duration-presets"></div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-primary" id="apply-playlists-timed-btn">
+          Start Timed Block
+        </button>
+        <button type="button" class="btn-secondary" id="apply-playlists-perm-btn">
+          Add to Permanent
+        </button>
+      </div>
+
+      <div class="section-header">
+        <span class="section-label">Quick Create Playlist</span>
+      </div>
+      <form class="stack-form" id="new-playlist-form">
+        <input
+          type="text"
+          id="new-playlist-name"
+          placeholder="Playlist name (e.g. Shopping)"
+          autocomplete="off"
+        />
+        <div class="add-form">
+          <input
+            type="text"
+            id="new-playlist-sites"
+            placeholder="Sites (e.g. amazon.com, ebay.com)"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-secondary">Create</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="footer">
+      <span id="count-label">0 total sites blocked</span>
+      <button type="button" class="link-btn" id="open-options-btn">
+        Full Settings &amp; Playlists
+      </button>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
